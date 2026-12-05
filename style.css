@@ -1,0 +1,132 @@
+:root {
+  color-scheme: dark;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: #050905;
+  color: #e5eedb;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; }
+canvas { display: block; width: 100vw; height: 100dvh; }
+#projection-mask { position: fixed; inset: 0; pointer-events: none; outline: none; }
+#projection-mask.editing { pointer-events: auto; cursor: crosshair; touch-action: none; }
+#blackout { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+
+.controls {
+  position: fixed;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  left: max(18px, env(safe-area-inset-left));
+  width: min(420px, calc(100vw - 36px));
+  padding: 16px;
+  background: #101810f2;
+  border: 1px solid #384734;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px #0006;
+  transition: opacity 220ms ease, visibility 220ms ease;
+}
+
+.heading, .actions, .levels, .scene-picker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.heading { justify-content: space-between; margin-bottom: 13px; }
+h1, h2 { margin: 0; font-size: 18px; letter-spacing: -0.025em; font-weight: 620; }
+#state { font-size: 11px; color: #c0cfb6; white-space: nowrap; }
+#state i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #8a9f82;
+}
+#state[data-mode="live"] i, #state[data-mode="preview"] i {
+  background: #b8f38c;
+  box-shadow: 0 0 8px #b8f38caa;
+}
+
+.actions { flex-wrap: wrap; }
+.scene-picker { margin-bottom: 10px; font-size: 12px; color: #c0cfb6; }
+select {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #435540;
+  border-radius: 7px;
+  background: #202e20;
+  color: #e5eedb;
+  font: inherit;
+  font-size: 13px;
+}
+button {
+  appearance: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e5eedb;
+  padding: 8px 12px;
+  background: #202e20;
+  border: 1px solid #435540;
+  border-radius: 7px;
+  cursor: pointer;
+}
+button:hover, button[aria-pressed="true"] { background: #354a32; }
+button.primary { background: #bbf18f; color: #14200e; border-color: transparent; }
+button.primary:hover { background: #d1ffae; }
+button:disabled { opacity: 0.6; cursor: wait; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #ddffb6; outline-offset: 3px; }
+
+.levels { color: #c0cfb6; font-size: 12px; margin-top: 13px; }
+input { accent-color: #bbf18f; min-width: 32px; flex: 1; margin: 0; }
+output { min-width: 36px; text-align: right; font-variant-numeric: tabular-nums; }
+meter { flex: 0 1 75px; height: 8px; min-width: 32px; margin-left: 3px; }
+meter::-webkit-meter-bar { background: #29382a; border: 0; border-radius: 5px; }
+meter::-webkit-meter-optimum-value { background: #bbf18f; }
+meter::-moz-meter-bar { background: #bbf18f; }
+#message { margin: 9px 0 0; color: #c0cfb6; font-size: 12px; line-height: 1.4; }
+
+#projection-editor {
+  inset: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) auto auto;
+  width: min(330px, calc(100vw - 36px));
+  max-height: calc(100dvh - 36px);
+  overflow: auto;
+}
+#projection-editor.left {
+  right: auto;
+  left: max(18px, env(safe-area-inset-left));
+}
+.projection-editing > .controls:not(#projection-editor) { visibility: hidden; }
+.projection-tools {
+  display: grid;
+  grid-template-columns: 45px minmax(0, 1fr);
+  align-items: center;
+  gap: 7px 8px;
+  color: #c0cfb6;
+  font-size: 12px;
+}
+.projection-actions { margin-top: 12px; gap: 6px; }
+.projection-actions button { padding: 6px 9px; }
+#projection-editor button:disabled { cursor: default; opacity: 0.4; }
+.projection-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #33402f;
+}
+.mask-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+}
+.mask-toggle input { min-width: auto; }
+#projection-move { padding: 5px 8px; font-size: 12px; }
+#projection-hint { margin: 8px 0 0; color: #c0cfb6; font-size: 12px; line-height: 1.4; }
+
+body.presentation { cursor: none; }
+body.presentation .controls { opacity: 0; visibility: hidden; pointer-events: none; }
